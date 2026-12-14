@@ -30,7 +30,7 @@ pipeline {
         stage('3. Build & Tag Docker Image') {
             steps {
                 echo 'Building Docker image...'
-                bat 'C:\\Users\\Smitha R\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe'
+                bat '"%DOCKER%" build -t %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% .'
             }
         }
 
@@ -44,7 +44,7 @@ pipeline {
         stage('5. Push Image to Registry') {
             steps {
                 echo 'Pushing Docker image...'
-                bat 'C:\\Users\\Smitha R\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe'
+                bat '"%DOCKER%" push  %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER%'
             }
         }
     }
