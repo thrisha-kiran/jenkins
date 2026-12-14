@@ -4,8 +4,8 @@ pipeline {
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "abh-app"
-        DOCKER = "C:\Users\Smitha R\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe"
-        PYTHON = "C:\Users\Smitha R\AppData\Local\Programs\Python\Python314\python.exe"
+        DOCKER = "C:\\Users\\Smitha R\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe"
+        PYTHON = "C:\\Users\\Smitha R\\AppData\\Local\\Programs\\Python\\Python314\\python.exe"
     }
 
     stages {
@@ -20,17 +20,17 @@ pipeline {
         stage('2. Application Build & Test') {
             steps {
                 echo 'Checking Python version...'
-                bat 'C:\Users\Smitha R\AppData\Local\Programs\Python\Python314\python.exe'
+                bat 'C:\\Users\\Smitha R\\AppData\\Local\\Programs\\Python\\Python314\\python.exe'
 
                 echo 'Checking Docker version...'
-                bat 'C:\Users\Smitha R\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe'
+                bat 'C:\\Users\\Smitha R\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe'
             }
         }
 
         stage('3. Build & Tag Docker Image') {
             steps {
                 echo 'Building Docker image...'
-                bat 'C:\Users\Smitha R\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe'
+                bat 'C:\\Users\\Smitha R\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe'
             }
         }
 
@@ -44,7 +44,7 @@ pipeline {
         stage('5. Push Image to Registry') {
             steps {
                 echo 'Pushing Docker image...'
-                bat 'C:\Users\Smitha R\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe'
+                bat 'C:\\Users\\Smitha R\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe'
             }
         }
     }
