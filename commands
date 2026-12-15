@@ -1,0 +1,25 @@
+```cmd
+docker run -d -p 5000:5000 --restart=always --name local-registry registry:2
+```
+
+Check whether the registry is running:
+
+```cmd
+docker ps
+
+
+```cmd
+curl http://localhost:5000/v2/_catalog
+```
+
+```cmd
+curl http://localhost:5000/v2/abh-app/tags/list
+```
+
+Pull the image using the actual Jenkins build number:
+
+```cmd
+docker pull localhost:5000/abh-app:3
+```
+
+Replace `3` with the actual build number.
